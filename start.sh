@@ -19,8 +19,8 @@ if [ -n "${IDLEPAY_STATE:-}" ]; then
   fi
 fi
 
-# --- 未リンクのときだけ login（毎回 login するとデバイスが増える） ---
-if ! idlepay status >/dev/null 2>&1; then
+# --- 保存済み設定がないときだけ login（status は未リンクでも成功扱いになる） ---
+if [ ! -s /etc/idlepay/config.json ]; then
   if [ -n "${IDLEPAY_KEY:-}" ]; then
     until idlepay login --key "$IDLEPAY_KEY"; do
       echo "[start] login failed; retrying in 60s"
