@@ -1,7 +1,7 @@
 #!/bin/sh
 set -u
 
-PORT="${PORT:8080}"
+PORT="${PORT:-8080}"
 
 # --- Render のポートスキャン/ヘルスチェック用（IdlePay 自体はポートを開かない） ---
 mkdir -p /tmp/www
